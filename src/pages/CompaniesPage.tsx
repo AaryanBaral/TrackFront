@@ -49,7 +49,7 @@ export default function CompaniesPage() {
     setError(null);
     try {
       const data = await getCompanies();
-      setCompanies(data);
+      setCompanies(Array.isArray(data) ? data : []);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         clearAuthToken();

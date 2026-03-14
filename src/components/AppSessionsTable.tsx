@@ -37,7 +37,7 @@ export function AppSessionsTable({ deviceId, date }: AppSessionsTableProps) {
           endDate.toISOString(),
           search || undefined
         );
-        setSessions(data);
+        setSessions(Array.isArray(data) ? data : []);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load app sessions");
       } finally {

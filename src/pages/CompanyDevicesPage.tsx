@@ -37,7 +37,8 @@ export default function CompanyDevicesPage() {
     setError(null);
     try {
       const data = await getCompanyDevices(companyId);
-      const sorted = [...data].sort((a, b) => {
+      const safeDevices = Array.isArray(data) ? data : [];
+      const sorted = [...safeDevices].sort((a, b) => {
         const dateA = a.lastSeenAt ? new Date(a.lastSeenAt).getTime() : 0;
         const dateB = b.lastSeenAt ? new Date(b.lastSeenAt).getTime() : 0;
         return dateB - dateA;

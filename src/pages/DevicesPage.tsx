@@ -41,8 +41,9 @@ export default function DevicesPage() {
     setError(null);
     try {
       const data = await getDevices();
+      const safeDevices = Array.isArray(data) ? data : [];
       // Sort by lastSeenAt descending
-      const sorted = [...data].sort((a, b) => {
+      const sorted = [...safeDevices].sort((a, b) => {
         const dateA = a.lastSeenAt ? new Date(a.lastSeenAt).getTime() : 0;
         const dateB = b.lastSeenAt ? new Date(b.lastSeenAt).getTime() : 0;
         return dateB - dateA;
